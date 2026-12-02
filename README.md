@@ -31,6 +31,8 @@ depends on it (msgarea registers itself with the cmdline/notify seams).
 
 ### Native (vim.pack)
 
+lvim-pack reads `lua/lvim-hud/pack.lua` and installs the required plugins by itself; other plugin managers do not, so list them.
+
 ```lua
 vim.pack.add({
     { src = "https://github.com/lvim-tech/lvim-utils" },

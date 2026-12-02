@@ -44,6 +44,9 @@ the text buffer, in one plugin:
 lvim-installer (recommended): >vim
     :LvimInstaller plugins
 <
+lvim-pack reads `lua/lvim-hud/pack.lua` and installs the required plugins by itself;
+other plugin managers do not, so list them.
+
 Native (vim.pack): >lua
     vim.pack.add({
         { src = "https://github.com/lvim-tech/lvim-utils" },
