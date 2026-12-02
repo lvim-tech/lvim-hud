@@ -128,10 +128,7 @@ local _history_sink = nil
 ---@param group string
 ---@return string text, string? img_hl
 local function icon_cells(icon, group)
-    local ok, iconlib = pcall(require, "lvim-utils.icons")
-    if not (ok and iconlib.ui_text) then
-        return icon, nil
-    end
+    local iconlib = require("lvim-utils.icons")
     local t, h, img = iconlib.ui_text(icon, group)
     if not img then
         return icon, nil

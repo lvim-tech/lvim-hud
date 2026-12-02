@@ -65,10 +65,8 @@ local function ensure_hl()
         return
     end
     hl_bound = true
-    local ok, hl = pcall(require, "lvim-utils.highlight")
-    if ok then
-        hl.bind(build) -- apply now + re-apply on palette / ColorScheme change
-    end
+    local hl = require("lvim-utils.highlight")
+    hl.bind(build) -- apply now + re-apply on palette / ColorScheme change
 end
 
 local function repaint()
@@ -100,11 +98,8 @@ function M.line()
         local ihl = state.icon_hl or "LvimUiStatusTitleIcon"
         -- the icon as its lvim-icons IMAGE where UI icons are images ("material"), on the badge's background;
         -- the image cells carry no `%`, so they go in as they are
-        local ok, iconlib = pcall(require, "lvim-utils.icons")
-        local t, h, img
-        if ok and iconlib.ui_text then
-            t, h, img = iconlib.ui_text(state.icon, ihl)
-        end
+        local iconlib = require("lvim-utils.icons")
+        local t, h, img = iconlib.ui_text(state.icon, ihl)
         if img then
             local l, r = cfg.icon_pad_left or 0, cfg.icon_pad_right or 1
             parts[#parts + 1] = ("%%#%s#%s%%#%s#%s%%#%s#%s%%*"):format(

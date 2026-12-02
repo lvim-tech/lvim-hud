@@ -26,14 +26,7 @@ local inst = engine.new({ volatile = true, fill = false })
 --- so the breadcrumb flashed the file. Gating `active` off `lvim-utils.dim.transition_active` suppresses that:
 --- the breadcrumb hides for the (brief) duration of the swap, then normal focus-driven active resumes.
 ---@type fun(): boolean
-local transition_active
-do
-    local ok_dim, dim = pcall(require, "lvim-utils.dim")
-    transition_active = (ok_dim and type(dim.transition_active) == "function") and dim.transition_active
-        or function()
-            return false
-        end
-end
+local transition_active = require("lvim-utils.dim").transition_active
 
 --- The configured winbar section list — a LIST of specs, or a FUNCTION returning one (resolved here). No
 --- predefined sections: unset / empty / failing config yields a blank winbar.

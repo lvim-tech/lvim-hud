@@ -104,9 +104,8 @@ function M.install_autocmds(grp)
     -- the palette directly — no `ColorScheme` — so the cache kept handing out `LvimUiChromeDyn*` groups
     -- defined against the theme you were on when the picker opened: the bars kept the OLD colours while
     -- everything else previewed the new one.
-    pcall(function()
-        require("lvim-utils.colors").on_change(engine.clear_hl_cache)
-    end)
+    local colors = require("lvim-utils.colors")
+    pcall(colors.on_change, engine.clear_hl_cache)
 end
 
 return M

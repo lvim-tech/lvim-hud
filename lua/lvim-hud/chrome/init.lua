@@ -142,8 +142,8 @@ local function force_bars()
     -- rebuilt before this listener runs — so without republishing, the bars behind the picker keep the
     -- PREVIOUS theme's colours (the tab boxes turning a foreign hue mid-preview). Ordering-proof: it pushes
     -- the values that were just defined, whenever this runs.
+    local dim = require("lvim-utils.dim")
     pcall(function()
-        local dim = require("lvim-utils.dim")
         for _, g in ipairs({
             "StatusLine",
             "StatusLineNC",
@@ -219,8 +219,8 @@ function M.setup()
     highlight.bind(function()
         local g = build()
         vim.schedule(function()
+            local dim = require("lvim-utils.dim")
             pcall(function()
-                local dim = require("lvim-utils.dim")
                 for name in pairs(g) do
                     dim.publish(name)
                 end
@@ -235,17 +235,14 @@ function M.setup()
     -- previous theme's colours while `Normal` / `NormalSB` followed the new one. The bars then "jumped" the
     -- moment the picker committed (that apply DOES go through `:colorscheme`), which reads as the chrome
     -- changing when the popup closes rather than when the theme does.
-    pcall(function()
-        require("lvim-utils.colors").on_change(force_bars)
-    end)
+    pcall(colors.on_change, force_bars)
 
     -- Declare the chrome BARS as chrome with the shared dim module. Since lvim-utils d3ecb71 a veil covers
     -- the chrome too (only `data = true` registrations survive it), so this changes nothing on screen —
     -- the bars recede with the editor behind a float. The registration stays as the record that
     -- `LvimUiChrome*` is furniture, owned here, should the veil policy ever exempt chrome again.
-    pcall(function()
-        require("lvim-utils.dim").preserve("^LvimUiChrome")
-    end)
+    local dim = require("lvim-utils.dim")
+    pcall(dim.preserve, "^LvimUiChrome")
 
     local grp = api.nvim_create_augroup("LvimUiChrome", { clear = true })
     api.nvim_create_autocmd("ColorScheme", { group = grp, callback = force_bars })

@@ -75,9 +75,8 @@ local function hl_group(hl, ctx)
         pcall(api.nvim_set_hl, 0, name, hl)
         -- Into any live backdrop veil as well: a veil holds a SNAPSHOT of the preserved groups taken when it
         -- was built, and these are born at render time — a group created after that is missing from it.
-        pcall(function()
-            require("lvim-utils.dim").publish(name)
-        end)
+        local dim = require("lvim-utils.dim")
+        pcall(dim.publish, name)
         dyn_groups[key] = name
     end
     return name

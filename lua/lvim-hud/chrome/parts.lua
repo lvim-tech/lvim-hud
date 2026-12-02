@@ -113,10 +113,6 @@ function M.ui(glyph, suffix)
     if not glyph or glyph == "" then
         return glyph or ""
     end
-    local ok, iconlib = pcall(require, "lvim-utils.icons")
-    if not (ok and iconlib.ui and iconlib.on_bg) then
-        return glyph
-    end
     local group = "LvimUiChrome" .. suffix
     local r = iconlib.ui({ glyph = glyph, hl = group })
     if not r.image then
@@ -216,9 +212,8 @@ function M.devicon(buf, bar_bg)
     if _devicon_published[group] ~= stamp then
         _devicon_published[group] = stamp
         pcall(api.nvim_set_hl, 0, group, { fg = color, bg = bar_bg })
-        pcall(function()
-            require("lvim-utils.dim").publish(group)
-        end)
+        local dim = require("lvim-utils.dim")
+        pcall(dim.publish, group)
     else
         pcall(api.nvim_set_hl, 0, group, { fg = color, bg = bar_bg })
     end

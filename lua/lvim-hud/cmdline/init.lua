@@ -72,10 +72,10 @@ end
 ---@param group string
 ---@return string text, string? img_hl
 local function icon_cells(icon, group)
-    local ok, iconlib = pcall(require, "lvim-utils.icons")
-    if not (ok and iconlib.ui_text) or not icon or icon == "" then
+    if not icon or icon == "" then
         return icon or "", nil
     end
+    local iconlib = require("lvim-utils.icons")
     local t, h, img = iconlib.ui_text(icon, group)
     if not img then
         return icon, nil
@@ -522,10 +522,8 @@ function M.setup(cfg)
 
     -- Self-theme the cmdline groups: bind() applies build() with `default = true` and
     -- re-applies on palette/ColorScheme change (overwritable, like the rest of the UI).
-    local hl_ok, hl = pcall(require, "lvim-utils.highlight")
-    if hl_ok then
-        hl.bind(build)
-    end
+    local hl = require("lvim-utils.highlight")
+    hl.bind(build)
 
     -- Authoritative content refresh: cmdline_show does not always carry the result of
     -- `<C-r>` register insertion, so re-read the real command line on every change.
@@ -678,9 +676,8 @@ function M.setup(cfg)
 
         -- We draw our OWN cursor in the cmdline float, so hide the redundant hardware cursor in the buffer
         -- while the command-line is active (like the native cmdline). Driven by lvim-utils.cursor.
-        pcall(function()
-            require("lvim-utils.cursor").set_cmdline_hide(true)
-        end)
+        local cursor = require("lvim-utils.cursor")
+        pcall(cursor.set_cmdline_hide, true)
     end
 end
 
@@ -858,10 +855,7 @@ function M.pager(opts)
     -- canonical lvim-ui casing (the icon box padding stays — it aligns with the history rows' icon column).
     local icon = (_cfg and _cfg.message and _cfg.message.glyph) or ""
     local title_text = vim.trim(opts.title or "Messages")
-    local tc_ok, ui_util = pcall(require, "lvim-ui.util")
-    if tc_ok and ui_util.title_case then
-        title_text = ui_util.title_case(title_text)
-    end
+    title_text = require("lvim-ui.util").title_case(title_text)
     local icon_t, icon_img = icon_cells(icon, "LvimUiCmdlineCommandIcon")
     local title = icon_img
             and {
