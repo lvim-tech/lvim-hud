@@ -231,14 +231,14 @@ local function _close_panel(level)
     _panels[level] = nil
 end
 
---- Rows of screen below the toast stack: the command-line (`cmdheight` — which GROWS when the msgarea zone /
---- cmdline area opens below the statusline) + the global statusline (1 row when shown) + the configured
---- `bottom_margin` gap. The stack is anchored this many rows up from the bottom, so it sits ABOVE the
---- statusline and RIDES UP with it as the area grows `cmdheight` (and back down when the area closes).
+--- Rows of screen below the toast stack: the command line + the statusline (1 row when shown) + the
+--- configured `bottom_margin` gap. The command line counts as ONE row at most: a docked panel or the message
+--- zone GROWS `cmdheight` by many rows, and a stack that followed it landed in the middle of the screen. It
+--- stays in the bottom corner, over such a panel (its zindex is above).
 ---@return integer
 local function _bottom_offset()
     local statusline = (vim.o.laststatus >= 2) and 1 or 0
-    return vim.o.cmdheight + statusline + _cfg.bottom_margin
+    return math.min(vim.o.cmdheight, 1) + statusline + _cfg.bottom_margin
 end
 
 --- Reposition all open panels so they stack from the bottom offset upward.
@@ -631,10 +631,8 @@ api.nvim_create_autocmd("VimResized", {
     end,
 })
 
--- Re-anchor the stack whenever `cmdheight` changes: the msgarea zone / cmdline area opens by GROWING
--- `cmdheight` (pushing the statusline up), so the toast stack — anchored above the statusline via
--- `_bottom_offset()` — must ride up with it (and back down when the area closes). A move-only `_restack`
--- (no content rebuild); a no-op when nothing is on screen.
+-- Re-anchor the stack whenever `cmdheight` changes (`_bottom_offset()` counts it up to one row, so 0 and 1
+-- differ). A move-only `_restack` (no content rebuild); a no-op when nothing is on screen.
 api.nvim_create_autocmd("OptionSet", {
     pattern = "cmdheight",
     group = api.nvim_create_augroup("LvimUtilsNotifyCmdheight", { clear = true }),
