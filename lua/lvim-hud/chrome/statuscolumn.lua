@@ -14,6 +14,7 @@
 local api = vim.api
 local engine = require("lvim-hud.chrome.engine")
 local config = require("lvim-hud.config")
+local iconlib = require("lvim-utils.icons")
 
 local M = {}
 
@@ -33,6 +34,22 @@ local function active_segments()
     return type(segs) == "table" and segs or {}
 end
 
+--- Draw the gutter's icons as lvim-icons images where UI icons are images ("material"). An icon is a section's
+--- `%#group#<glyph><blank>`: the two cells an image takes, so nothing shifts. Anything else stays as written.
+---@param line string
+---@return string
+local function with_images(line)
+    return (
+        line:gsub("%%#([^#]+)#([\194-\244][\128-\191]*) ", function(hl, glyph)
+            local r = iconlib.ui({ glyph = glyph, hl = hl })
+            local img = r.image and iconlib.on_bg(r, hl)
+            if img then
+                return "%#" .. img .. "#" .. r.glyph .. "%#" .. hl .. "#"
+            end
+        end)
+    )
+end
+
 --- The `%!`-evaluated statuscolumn string for the line being drawn. The engine renders the config's sections
 --- with a per-line context.
 ---@return string
@@ -49,7 +66,7 @@ function M.render()
         relnum = vim.v.relnum,
         virtnum = vim.v.virtnum,
     }
-    return inst.render(active_segments(), ctx)
+    return with_images(inst.render(active_segments(), ctx))
 end
 
 return M
