@@ -50,6 +50,9 @@ chrome components render nothing until you give them `segments` — a list of se
 returning one (see `lvim-hud.chrome.engine`, and the `chrome.parts` / `chrome.utils` / `chrome.gutter`
 helpers).
 
+In the statuscolumn, a section's `%#group#<glyph> ` (a diagnostic or any other sign with its blank) is drawn as
+the glyph's lvim-icons image where UI icons are images (`mode = "material"`), in the same two cells.
+
 ```lua
 require("lvim-hud").setup({
     cmdline = { enable = true }, -- self-rendered command-line
