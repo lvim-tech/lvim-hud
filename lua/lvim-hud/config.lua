@@ -40,7 +40,6 @@ local function chrome_exclude(extra_ft)
         "noice",
         "toggleterm",
         "git",
-        "netrw",
         "dbee",
         "fzf",
         "replacer",
