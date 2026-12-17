@@ -31,7 +31,7 @@ the text buffer, in one plugin:
 ==============================================================================
 2. REQUIREMENTS                                           *lvim-hud-requirements*
 
-- Neovim >= 0.12.x
+- Neovim >= 0.13.x
 - lvim-utils (base: utils / colors / highlight / cursor)
 - lvim-ui (the notify toasts and the input popup build on its float toolkit)
 - optional: lvim-msgarea — when present the cmdline docks into the unified

@@ -15,7 +15,7 @@ buffer, in one plugin:
 
 ## Requirements
 
-Requires **Neovim >= 0.12.x**, [lvim-utils](https://github.com/lvim-tech/lvim-utils) (base: utils / colors /
+Requires **Neovim >= 0.13.x**, [lvim-utils](https://github.com/lvim-tech/lvim-utils) (base: utils / colors /
 highlight / cursor) and [lvim-ui](https://github.com/lvim-tech/lvim-ui) (the notify toasts and the input popup
 build on its float toolkit). Optional: [lvim-msgarea](https://github.com/lvim-tech/lvim-msgarea) — when present
 the cmdline docks into the unified message zone and `:Messages` browses the log inside it; lvim-hud never

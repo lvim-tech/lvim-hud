@@ -21,10 +21,10 @@ end
 function M.check()
     start("lvim-hud")
 
-    if vim.fn.has("nvim-0.12") == 1 then
-        ok("Neovim >= 0.12")
+    if vim.fn.has("nvim-0.13") == 1 then
+        ok("Neovim >= 0.13")
     else
-        err("Neovim >= 0.12 required")
+        err("Neovim >= 0.13 required")
     end
 
     if has("lvim-utils.utils") then
